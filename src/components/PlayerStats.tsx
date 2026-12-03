@@ -1,8 +1,7 @@
 "use client";
 import SectionHeading from '@/components/SectionHeading';
-import Image from 'next/image';
+import PlayerAvatar from '@/components/PlayerAvatar';
 import { useState } from 'react';
-import { IconUser } from '@tabler/icons-react';
 
 // Simple utility for class merging 
 function cn(...classes: (string | undefined | null | false)[]) {
@@ -52,21 +51,12 @@ const PlayerRow = ({
       )} />
 
       {/* Avatar */}
-      <div className="relative w-12 h-12 sm:w-16 sm:h-16 shrink-0 rounded-2xl overflow-hidden bg-slate-900 border border-slate-700 shadow-md">
-        {item.photo ? (
-          <Image
-            src={item.photo || ''}
-            alt={item.athleteName || 'Player'}
-            fill
-            className="object-cover transition-transform duration-500 group-hover:scale-110"
-            sizes="(max-width: 640px) 48px, 64px"
-          />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center bg-slate-800 text-slate-500">
-            <IconUser size={32} stroke={1.5} opacity={0.5} />
-          </div>
-        )}
-      </div>
+      <PlayerAvatar
+        src={item.photo}
+        name={item.athleteName || 'Jugador'}
+        sizeClass="w-12 h-12 sm:w-16 sm:h-16"
+        highlightBorder={isTopRank}
+      />
 
       {/* Info */}
       <div className="flex-1 min-w-0 flex flex-col justify-center">

@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import { BirthdayAthlete } from "@/lib/getClubBirthdays";
 import SectionHeading from "./SectionHeading";
+import PlayerAvatar from "./PlayerAvatar";
 import { IconCake, IconSparkles, IconCalendarEvent, IconCalendarWeek } from "@tabler/icons-react";
 
 interface BirthdaysSectionProps {
@@ -25,7 +25,6 @@ export default function BirthdaysSection({
   // Inicialmente priorizar Esta Semana (si hay) o Este Mes
   const defaultTab = weekBirthdays.length > 0 ? "week" : "month";
   const [activeTab, setActiveTab] = useState<"week" | "month">(defaultTab);
-  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   const currentMonthName = MONTH_NAMES[new Date().getMonth()];
 
@@ -124,24 +123,12 @@ export default function BirthdaysSection({
                 <div>
                   {/* Header de la tarjeta con Foto o Avatar */}
                   <div className="flex items-center gap-4 mb-4">
-                    <div className="relative w-16 h-16 rounded-2xl overflow-hidden bg-slate-800 border-2 border-slate-700 group-hover:border-cyan-400 transition-colors shrink-0">
-                      {athlete.photo && !failedImages[athlete.id] ? (
-                        <Image
-                          src={athlete.photo}
-                          alt={athlete.name}
-                          fill
-                          unoptimized
-                          onError={() =>
-                            setFailedImages((prev) => ({ ...prev, [athlete.id]: true }))
-                          }
-                          className="object-cover group-hover:scale-110 transition-transform duration-500"
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-slate-800 to-slate-900 text-cyan-400 font-extrabold text-xl">
-                          {athlete.name.charAt(0)}
-                        </div>
-                      )}
-                    </div>
+                    <PlayerAvatar
+                      src={athlete.photo}
+                      name={athlete.name}
+                      sizeClass="w-16 h-16"
+                      highlightBorder={athlete.isToday}
+                    />
 
                     <div className="min-w-0 flex-1">
                       <h4 className="text-base font-bold text-white group-hover:text-cyan-400 transition-colors truncate">

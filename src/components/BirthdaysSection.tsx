@@ -25,6 +25,7 @@ export default function BirthdaysSection({
   // Inicialmente priorizar Esta Semana (si hay) o Este Mes
   const defaultTab = weekBirthdays.length > 0 ? "week" : "month";
   const [activeTab, setActiveTab] = useState<"week" | "month">(defaultTab);
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   const currentMonthName = MONTH_NAMES[new Date().getMonth()];
 
@@ -124,11 +125,15 @@ export default function BirthdaysSection({
                   {/* Header de la tarjeta con Foto o Avatar */}
                   <div className="flex items-center gap-4 mb-4">
                     <div className="relative w-16 h-16 rounded-2xl overflow-hidden bg-slate-800 border-2 border-slate-700 group-hover:border-cyan-400 transition-colors shrink-0">
-                      {athlete.photo ? (
+                      {athlete.photo && !failedImages[athlete.id] ? (
                         <Image
                           src={athlete.photo}
                           alt={athlete.name}
                           fill
+                          unoptimized
+                          onError={() =>
+                            setFailedImages((prev) => ({ ...prev, [athlete.id]: true }))
+                          }
                           className="object-cover group-hover:scale-110 transition-transform duration-500"
                         />
                       ) : (

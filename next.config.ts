@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
     root: path.resolve(__dirname),
   },
   images: {
+    // Bypass Vercel Image Optimization (/_next/image) to avoid 402 quota errors;
+    // photos load directly from Firebase Storage and Sanity CDN.
+    unoptimized: true,
     // Allowed quality values for next/image; include 85 because several images request quality=85.
     qualities: [75, 85],
     remotePatterns: [
